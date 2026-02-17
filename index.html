@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christie Grâce | Portfolio Créatif</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'soft-pink': '#FFF5F6',
+                        'deep-rose': '#FF8DA1',
+                        'gabon-green': '#009E60',
+                        'gabon-yellow': '#FCD116',
+                        'gabon-blue': '#4664aa',
+                        'dark-card': '#1a1a1a'
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .mag-border { border-width: 0.5px; border-color: rgba(255, 141, 161, 0.3); }
+        .text-gradient-gabon {
+            background: linear-gradient(to right, #009E60, #FCD116, #4664aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Animations modernes */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes slideInFromLeft {
+            0% { opacity: 0; transform: translateX(-50px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes slideInFromRight {
+            0% { opacity: 0; transform: translateX(50px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        .float-animation { animation: float 6s ease-in-out infinite; }
+        .slide-in-left { animation: slideInFromLeft 0.8s ease-out; }
+        .slide-in-right { animation: slideInFromRight 0.8s ease-out; }
+        .fade-in-up { animation: fadeInUp 0.6s ease-out; }
+        
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        /* Enhanced hover effects */
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255, 141, 161, 0.3);
+        }
+        
+        /* Gradient text animation */
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .animated-gradient {
+            background: linear-gradient(270deg, #FF8DA1, #009E60, #FCD116, #4664aa);
+            background-size: 400% 400%;
+            animation: gradient 8s ease infinite;
+        }
+        
+        /* Scroll reveal */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+        
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-soft-pink text-gray-900 font-sans selection:bg-deep-rose selection:text-white">
+
+    <!-- Ligne Drapeau Gabon (Prestige) -->
+    <div class="h-1.5 w-full flex fixed top-0 z-[60]">
+        <div class="h-full w-1/3 bg-gabon-green"></div>
+        <div class="h-full w-1/3 bg-gabon-yellow"></div>
+        <div class="h-full w-1/3 bg-gabon-blue"></div>
+    </div>
+
+    <!-- Navigation Chic -->
+    <nav class="sticky top-0 z-50 glass border-b border-pink-100/20">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex flex-col">
+                <span class="font-serif text-2xl font-bold tracking-tighter leading-none">MCG<span class="text-deep-rose">.</span></span>
+                <span class="text-[9px] uppercase tracking-[0.3em] font-bold text-gray-400">Christie Grâce</span>
+            </div>
+            <div class="hidden md:flex space-x-10 text-[11px] font-bold uppercase tracking-widest text-gray-500">
+                <a href="#about" class="hover:text-deep-rose transition-all hover:scale-110 transform">L'univers</a>
+                <a href="#parcours" class="hover:text-deep-rose transition-all hover:scale-110 transform">Parcours</a>
+                <a href="#skills" class="hover:text-deep-rose transition-all hover:scale-110 transform">Expertise</a>
+                <a href="#projects" class="hover:text-deep-rose transition-all hover:scale-110 transform">Projets</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="mailto:mbolodingachristiegrace@gmail.com" class="hidden sm:block text-[11px] font-bold uppercase tracking-widest animated-gradient text-white px-5 py-2.5 rounded-full hover:scale-105 transform transition-all shadow-lg">Contact</a>
+                <span class="text-xl">🇬🇦</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section : Style Magazine -->
+    <section class="relative min-h-[90vh] flex items-center px-6 pt-10 overflow-hidden">
+        <div class="absolute top-40 right-[-10%] w-[500px] h-[500px] bg-gabon-yellow/5 rounded-full blur-[120px]"></div>
+        
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center relative z-10">
+            <div class="order-2 md:order-1 slide-in-left">
+                <div class="inline-flex items-center space-x-3 mb-6 glass px-4 py-2 rounded-full border border-pink-100/20 shadow-sm hover-lift">
+                    <span class="flex h-2 w-2 rounded-full bg-gabon-green animate-pulse"></span>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500">Développeuse Web Fullstack</span>
+                </div>
+                
+                <h1 class="font-serif text-6xl md:text-[7.5rem] leading-[0.85] mb-8 text-gray-900 fade-in-up">
+                    Christie <br/>
+                    <span class="italic text-deep-rose pr-4">Grâce</span>
+                </h1>
+                
+                <p class="text-lg text-gray-500 font-light leading-relaxed max-w-md mb-10 fade-in-up" style="animation-delay: 0.2s">
+                    Transformer des idées complexes en interfaces fluides. Passionnée par l'innovation technologique et l'élégance du code.
+                </p>
+
+                <div class="flex flex-wrap gap-4 fade-in-up" style="animation-delay: 0.4s">
+                    <a href="#projects" class="px-10 py-5 animated-gradient text-white rounded-full hover:scale-105 transform transition-all shadow-2xl shadow-pink-200/50 text-sm font-bold uppercase tracking-widest hover-lift">Voir mes projets</a>
+                    <a href="#" class="px-10 py-5 border-2 border-gray-200 rounded-full hover:border-deep-rose hover:text-deep-rose transition-all text-sm font-bold uppercase tracking-widest hover-lift hover:bg-deep-rose hover:text-white">Télécharger CV</a>
+                </div>
+            </div>
+
+            <div class="order-1 md:order-2 relative slide-in-right">
+                <div class="relative w-full aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl border-[12px] border-white group hover-lift">
+                    <!-- Image de remplacement (Mettre la vraie photo ici) -->
+                    <img src="assets/images/WhatsApp Image 2026-02-17 at 00.36.25.jpeg" alt="Christie Grâce" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-10 flex items-end">
+                        <p class="text-white font-serif italic text-2xl transform translate-y-4 group-hover:translate-y-0 transition-transform">Mbolodinga Christie Grâce</p>
+                    </div>
+                </div>
+                <!-- Badge flottant -->
+                <div class="absolute -bottom-8 -left-8 glass p-8 rounded-3xl shadow-2xl mag-border hidden lg:block float-animation">
+                    <p class="text-4xl font-serif font-bold text-gabon-green mb-1">+241</p>
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Originaire du Gabon 🇬🇦</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section À Propos -->
+    <section id="about" class="py-32 bg-white px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-5">
+                    <h2 class="font-serif text-5xl mb-8 leading-tight">L'équilibre entre <br/><span class="italic text-deep-rose">Logique</span> & Créativité</h2>
+                    <div class="w-20 h-1 bg-gabon-yellow mb-8"></div>
+                </div>
+                <div class="md:col-span-7 space-y-6 text-gray-600 leading-loose text-lg">
+                    <p>
+                        Depuis l'âge de 15 ans, j'ai développé une véritable passion pour l'informatique à travers la personnalisation de blogs et la découverte des bases du développement web. 
+                    </p>
+                    <p>
+                        J'ai choisi ce domaine pour l'équilibre qu'il offre entre la rigueur de la logique mathématique et la créativité visuelle. Mon intérêt s'élargit aujourd'hui vers les domaines du réseau et de la <span class="text-gray-900 font-semibold">cybersécurité</span>.
+                    </p>
+                    <p class="font-serif italic text-xl text-gray-900">
+                        "Mon objectif : Devenir une Lead Développeuse innovante."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expérience & Éducation (Layout Double Colonne Chic) -->
+    <section id="parcours" class="py-32 bg-soft-pink px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-20">
+                <!-- Colonne Éducation -->
+                <div>
+                    <h3 class="font-serif text-3xl mb-12 flex items-center">
+                        <span class="w-8 h-8 rounded-full bg-deep-rose/20 text-deep-rose flex items-center justify-center text-sm mr-4">01</span>
+                        Formation Académique
+                    </h3>
+                    <div class="space-y-12">
+                        <div class="relative pl-8 border-l border-pink-200">
+                            <div class="absolute -left-[5px] top-0 w-2.5 h-2.5 rounded-full bg-deep-rose"></div>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-deep-rose">2024 — 2026</span>
+                            <h4 class="text-xl font-bold mt-2">Licence en Génie Informatique</h4>
+                            <p class="text-gray-500 italic">Université UNIPRO</p>
+                        </div>
+                        <div class="relative pl-8 border-l border-pink-200">
+                            <div class="absolute -left-[5px] top-0 w-2.5 h-2.5 rounded-full bg-pink-300"></div>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">2021 — 2022</span>
+                            <h4 class="text-xl font-bold mt-2">Baccalauréat Technologique</h4>
+                            <p class="text-gray-500 italic">Lycée J.J. Boucavel</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne Expérience -->
+                <div>
+                    <h3 class="font-serif text-3xl mb-12 flex items-center">
+                        <span class="w-8 h-8 rounded-full bg-gabon-green/20 text-gabon-green flex items-center justify-center text-sm mr-4">02</span>
+                        Parcours Professionnel
+                    </h3>
+                    <div class="space-y-12">
+                        <div class="relative pl-8 border-l border-gabon-green/30">
+                            <div class="absolute -left-[5px] top-0 w-2.5 h-2.5 rounded-full bg-gabon-green"></div>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-gabon-green">2023 — 2024</span>
+                            <h4 class="text-xl font-bold mt-2">Agent Marketing</h4>
+                            <p class="text-gray-500 italic">NESTLÉ Gabon</p>
+                            <p class="text-sm mt-2 text-gray-400">Analyse du comportement consommateur et promotion de visibilité.</p>
+                        </div>
+                        <div class="relative pl-8 border-l border-gabon-green/30">
+                            <div class="absolute -left-[5px] top-0 w-2.5 h-2.5 rounded-full bg-gabon-blue"></div>
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-gabon-blue">2025</span>
+                            <h4 class="text-xl font-bold mt-2">Bénévole Organisationnel</h4>
+                            <p class="text-gray-500 italic">Ligue Sénégalaise contre le Cancer (LISCA)</p>
+                            <p class="text-sm mt-2 text-gray-400">Sensibilisation et appui logistique aux campagnes communautaires.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertise Technique -->
+    <section id="skills" class="py-32 bg-white px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="font-serif text-5xl mb-4 italic">Compétences</h2>
+                <div class="flex justify-center space-x-2">
+                    <div class="w-10 h-1 bg-gabon-green"></div>
+                    <div class="w-10 h-1 bg-gabon-yellow"></div>
+                    <div class="w-10 h-1 bg-gabon-blue"></div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-12">
+                <!-- Dev -->
+                <div class="p-10 rounded-[2rem] bg-gradient-to-br from-soft-pink to-white border border-pink-100 hover-lift group">
+                    <i class="fas fa-code text-3xl text-deep-rose mb-8 group-hover:scale-110 transition-transform"></i>
+                    <h4 class="text-xl font-bold mb-6">Développement</h4>
+                    <div class="space-y-4 text-sm font-bold uppercase tracking-widest text-gray-500">
+                        <div class="flex justify-between items-center">
+                            <span>HTML / CSS</span>
+                            <div class="flex items-center">
+                                <div class="w-20 h-2 bg-gray-200 rounded-full overflow-hidden mr-2">
+                                    <div class="h-full bg-deep-rose rounded-full" style="width: 95%; transition: width 1s ease-out"></div>
+                                </div>
+                                <span class="text-deep-rose text-xs">95%</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>JavaScript</span>
+                            <div class="flex items-center">
+                                <div class="w-20 h-2 bg-gray-200 rounded-full overflow-hidden mr-2">
+                                    <div class="h-full bg-deep-rose rounded-full" style="width: 85%; transition: width 1s ease-out"></div>
+                                </div>
+                                <span class="text-deep-rose text-xs">85%</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>React & Tailwind</span>
+                            <div class="flex items-center">
+                                <div class="w-20 h-2 bg-gray-200 rounded-full overflow-hidden mr-2">
+                                    <div class="h-full bg-deep-rose rounded-full" style="width: 80%; transition: width 1s ease-out"></div>
+                                </div>
+                                <span class="text-deep-rose text-xs">80%</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Python / PHP</span>
+                            <div class="flex items-center">
+                                <div class="w-20 h-2 bg-gray-200 rounded-full overflow-hidden mr-2">
+                                    <div class="h-full bg-deep-rose rounded-full" style="width: 75%; transition: width 1s ease-out"></div>
+                                </div>
+                                <span class="text-deep-rose text-xs">75%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- IT -->
+                <div class="p-10 rounded-[2rem] bg-gradient-to-br from-gray-900 to-gray-800 text-white hover-lift group">
+                    <i class="fas fa-terminal text-3xl text-gabon-yellow mb-8 group-hover:scale-110 transition-transform"></i>
+                    <h4 class="text-xl font-bold mb-6">Informatique</h4>
+                    <div class="space-y-4 text-sm font-bold uppercase tracking-widest text-gray-400">
+                        <div class="flex justify-between items-center">
+                            <span>Git & GitHub</span>
+                            <div class="flex items-center">
+                                <div class="w-20 h-2 bg-gray-700 rounded-full overflow-hidden mr-2">
+                                    <div class="h-full bg-gabon-yellow rounded-full" style="width: 90%; transition: width 1s ease-out"></div>
+                                </div>
+                                <span class="text-white text-xs">90%</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>VS Code</span>
+                            <div class="flex items-center">
+                                <div class="w-20 h-2 bg-gray-700 rounded-full overflow-hidden mr-2">
+                                    <div class="h-full bg-gabon-yellow rounded-full" style="width: 95%; transition: width 1s ease-out"></div>
+                                </div>
+                                <span class="text-white text-xs">95%</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>SQL / DB</span>
+                            <div class="flex items-center">
+                                <div class="w-20 h-2 bg-gray-700 rounded-full overflow-hidden mr-2">
+                                    <div class="h-full bg-gabon-yellow rounded-full" style="width: 80%; transition: width 1s ease-out"></div>
+                                </div>
+                                <span class="text-white text-xs">80%</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Windows System</span>
+                            <div class="flex items-center">
+                                <div class="w-20 h-2 bg-gray-700 rounded-full overflow-hidden mr-2">
+                                    <div class="h-full bg-gabon-yellow rounded-full" style="width: 85%; transition: width 1s ease-out"></div>
+                                </div>
+                                <span class="text-white text-xs">85%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Soft -->
+                <div class="p-10 rounded-[2rem] bg-gradient-to-br from-white to-gray-50 border border-gray-100 shadow-xl hover-lift group">
+                    <i class="fas fa-heart text-3xl text-gabon-blue mb-8 group-hover:scale-110 transition-transform"></i>
+                    <h4 class="text-xl font-bold mb-6">Soft Skills</h4>
+                    <ul class="space-y-3 text-gray-500 font-medium">
+                        <li class="flex items-center hover:text-gabon-blue transition-colors"><i class="fas fa-check text-gabon-green mr-2 group-hover:scale-110 transition-transform"></i> Travail collaboratif</li>
+                        <li class="flex items-center hover:text-gabon-blue transition-colors"><i class="fas fa-check text-gabon-green mr-2 group-hover:scale-110 transition-transform"></i> Gestion du temps</li>
+                        <li class="flex items-center hover:text-gabon-blue transition-colors"><i class="fas fa-check text-gabon-green mr-2 group-hover:scale-110 transition-transform"></i> Communication</li>
+                        <li class="flex items-center hover:text-gabon-blue transition-colors"><i class="fas fa-check text-gabon-green mr-2 group-hover:scale-110 transition-transform"></i> Apprentissage continu</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projets Sélectionnés -->
+    <section id="projects" class="py-32 bg-gray-50 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-end mb-16">
+                <div>
+                    <span class="text-deep-rose font-bold uppercase tracking-[0.3em] text-[10px]">Portfolio</span>
+                    <h2 class="font-serif text-5xl mt-2 italic">Projets Récents</h2>
+                </div>
+                <a href="#" class="hidden sm:block font-bold uppercase tracking-widest text-[11px] border-b-2 border-gray-900 pb-1">Tout voir</a>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Projet 1 -->
+                <div class="group cursor-pointer hover-lift">
+                    <div class="relative aspect-video rounded-[2rem] overflow-hidden mb-6 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80" alt="Gestion Stock" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-gray-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                            <div class="text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                                <span class="px-8 py-3 bg-white text-gray-900 rounded-full font-bold uppercase tracking-widest text-xs inline-block mb-3">Découvrir</span>
+                                <p class="text-white text-sm">Application complète de gestion</p>
+                            </div>
+                        </div>
+                        <!-- Badge technologique -->
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full">
+                            <span class="text-xs font-bold text-gray-900">Next.js</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-2xl font-serif font-bold group-hover:text-deep-rose transition-colors">Gestion de Stock</h3>
+                            <p class="text-gray-400 text-sm mt-1 uppercase tracking-widest">Next.js • Tailwind • Prisma</p>
+                        </div>
+                        <span class="text-deep-rose transform translate-x-0 group-hover:translate-x-2 transition-transform"><i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+
+                <!-- Projet 2 -->
+                <div class="group cursor-pointer hover-lift">
+                    <div class="relative aspect-video rounded-[2rem] overflow-hidden mb-6 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1460925895917-adf4e565db18?auto=format&fit=crop&q=80" alt="Portfolio" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-gray-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                            <div class="text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                                <span class="px-8 py-3 bg-white text-gray-900 rounded-full font-bold uppercase tracking-widest text-xs inline-block mb-3">Découvrir</span>
+                                <p class="text-white text-sm">Portfolio créatif moderne</p>
+                            </div>
+                        </div>
+                        <!-- Badge technologique -->
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full">
+                            <span class="text-xs font-bold text-gray-900">HTML5</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-2xl font-serif font-bold group-hover:text-deep-rose transition-colors">Creative Portfolio</h3>
+                            <p class="text-gray-400 text-sm mt-1 uppercase tracking-widest">HTML5 • CSS3 • JavaScript</p>
+                        </div>
+                        <span class="text-deep-rose transform translate-x-0 group-hover:translate-x-2 transition-transform"><i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer class="bg-gray-900 text-white pt-32 pb-10 px-6 overflow-hidden relative">
+        <!-- Logo en filigrane Gabon -->
+        <div class="absolute top-10 right-10 text-white/5 text-[15rem] font-bold select-none leading-none">241</div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid md:grid-cols-2 gap-20 mb-32">
+                <div>
+                    <h2 class="font-serif text-6xl italic mb-10 leading-tight">Prête pour le prochain <span class="text-deep-rose">éclat</span> ?</h2>
+                    <div class="space-y-6">
+                        <a href="mailto:mbolodingachristiegrace@gmail.com" class="flex items-center text-xl hover:text-deep-rose transition-all">
+                            <span class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center mr-4"><i class="far fa-envelope"></i></span>
+                            mbolodingachristiegrace@gmail.com
+                        </a>
+                        <p class="flex items-center text-xl">
+                            <span class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center mr-4"><i class="fas fa-phone-alt"></i></span>
+                            +221 78 143 12 93
+                        </p>
+                        <p class="flex items-center text-xl">
+                            <span class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center mr-4"><i class="fas fa-map-marker-alt"></i></span>
+                            Dakar, Sénégal
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="glass p-10 rounded-[2.5rem] backdrop-blur-md border border-white/10 hover-lift">
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-2 gap-6">
+                            <input type="text" placeholder="Nom" class="bg-white/10 border-b border-white/20 py-4 focus:border-deep-rose outline-none transition-all w-full placeholder-white/50 text-white">
+                            <input type="email" placeholder="Email" class="bg-white/10 border-b border-white/20 py-4 focus:border-deep-rose outline-none transition-all w-full placeholder-white/50 text-white">
+                        </div>
+                        <textarea placeholder="Votre message" rows="4" class="bg-white/10 border-b border-white/20 py-4 focus:border-deep-rose outline-none transition-all w-full placeholder-white/50 text-white"></textarea>
+                        <button class="w-full py-5 animated-gradient text-white rounded-full font-bold uppercase tracking-widest text-xs hover:scale-105 transform transition-all shadow-lg">Envoyer le message 💕</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-10 border-t border-white/10 flex flex-col md:row justify-between items-center gap-6">
+                <p class="text-[10px] uppercase tracking-[0.4em] text-white/40">© 2024 Mbolodinga Christie Grâce. Made with 💕 & 🇬🇦 pride.</p>
+                <div class="flex space-x-8 text-white/60">
+                    <a href="#" class="hover:text-deep-rose transition-all hover:scale-110 transform"><i class="fab fa-linkedin-in text-xl"></i></a>
+                    <a href="#" class="hover:text-deep-rose transition-all hover:scale-110 transform"><i class="fab fa-github text-xl"></i></a>
+                    <a href="#" class="hover:text-deep-rose transition-all hover:scale-110 transform"><i class="fab fa-instagram text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
